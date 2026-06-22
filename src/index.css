@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@theme {
+  --color-navy-50: #f4f6fa;
+  --color-navy-100: #e9edf5;
+  --color-navy-200: #cbd6e8;
+  --color-navy-300: #9cb3d5;
+  --color-navy-400: #688abd;
+  --color-navy-500: #466aa1;
+  --color-navy-600: #345080;
+  --color-navy-700: #273c61;
+  --color-navy-800: #17243c;
+  --color-navy-900: #0a101f;
+  --color-navy-950: #040712;
+
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-500: #10b981;
+  --color-primary-600: #059669;
+  --color-primary-700: #047857;
+
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+
+  --shadow-neumorphic-flat: 6px 6px 14px #020308, -6px -6px 14px #0d162a;
+  --shadow-neumorphic-pressed: inset 4px 4px 10px #020308, inset -4px -4px 10px #0d162a;
+  --shadow-neumorphic-button: 4px 4px 10px #020308, -4px -4px 10px #0d162a;
+
+  --shadow-clay-emerald: inset 0 4px 6px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.35), 0 8px 16px -3px rgba(16,185,129,0.3);
+  --shadow-clay-cyan: inset 0 4px 6px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.35), 0 8px 16px -3px rgba(6,182,212,0.3);
+  --shadow-clay-amber: inset 0 4px 6px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.35), 0 8px 16px -3px rgba(245,158,11,0.3);
+  --shadow-clay-red: inset 0 4px 6px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.35), 0 8px 16px -3px rgba(239,68,68,0.3);
+  --shadow-clay-gold: inset 0 4px 6px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.35), 0 8px 16px -3px rgba(217,119,6,0.35);
+
+  --shadow-cyan-glow: 0 0 15px rgba(6, 182, 212, 0.45);
+  --shadow-emerald-glow: 0 0 15px rgba(16, 185, 129, 0.45);
+  --shadow-red-glow: 0 0 15px rgba(239, 68, 68, 0.45);
+  --shadow-gold-glow: 0 0 15px rgba(217, 119, 6, 0.45);
+  --shadow-glass-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.35), 0 0 1px rgba(255, 255, 255, 0.1) inset;
+
+  --animate-aurora: aurora 25s infinite alternate ease-in-out;
+  --animate-float-slow: float 7s ease-in-out infinite;
+  --animate-float-fast: float 3.5s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s infinite linear;
+  --animate-pulse-glow: pulse-glow 2.5s infinite ease-in-out;
+
+  @keyframes aurora {
+    0% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(40px, -60px) scale(1.15); }
+    100% { transform: translate(-20px, 30px) scale(0.9); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    @apply tracking-tight;
+  }
+
+  body {
+    @apply bg-navy-950 text-slate-100 overflow-x-hidden antialiased;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.06) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.06) 0px, transparent 50%);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 20%;
+    left: -10%;
+    width: 50vw;
+    height: 50vh;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+    filter: blur(80px);
+    z-index: -1;
+    pointer-events: none;
+    animation: aurora 25s infinite alternate ease-in-out;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: 10%;
+    right: -10%;
+    width: 60vw;
+    height: 50vh;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+    filter: blur(80px);
+    z-index: -1;
+    pointer-events: none;
+    animation: aurora 30s infinite alternate-reverse ease-in-out;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-950;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-800 rounded-full border-2 border-navy-950 hover:bg-navy-700 transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-navy-900/40 backdrop-blur-xl border border-white/5 shadow-glass-glow;
+  }
+  
+  .glass-panel-hover {
+    @apply hover:bg-navy-900/65 hover:border-white/10 hover:shadow-cyan-500/5 transition-all duration-300;
+  }
+
+  .neumorphic-input {
+    @apply bg-navy-900 border-0 rounded-xl px-4 py-2.5 text-slate-200 placeholder-slate-500 shadow-neumorphic-pressed focus:outline-none focus:ring-1 focus:ring-cyan-500/30 transition-all duration-200;
+  }
+
+  .neumorphic-btn {
+    @apply bg-navy-800 text-slate-300 border-0 rounded-xl px-4 py-2.5 text-xs font-bold shadow-neumorphic-button hover:bg-navy-800/90 active:shadow-neumorphic-pressed active:translate-y-0.5 transition-all duration-150 cursor-pointer;
+  }
+
+  .neumorphic-filter-btn {
+    @apply bg-navy-900 border-0 rounded-xl px-4 py-2 text-xs font-bold text-slate-500 shadow-neumorphic-button hover:text-slate-200 transition-all;
+  }
+
+  .neumorphic-filter-btn-active {
+    @apply bg-navy-900 border-0 rounded-xl px-4 py-2 text-xs font-black text-cyan-400 shadow-neumorphic-pressed transition-all;
+  }
+
+  .clay-indicator-emerald {
+    @apply rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-clay-emerald text-slate-950;
+  }
+
+  .clay-indicator-cyan {
+    @apply rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 shadow-clay-cyan text-slate-950;
+  }
+
+  .clay-indicator-amber {
+    @apply rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 shadow-clay-amber text-slate-950;
+  }
+
+  .clay-indicator-red {
+    @apply rounded-xl bg-gradient-to-br from-red-400 to-red-600 shadow-clay-red text-slate-950;
+  }
+
+  .clay-btn-emerald {
+    @apply rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-clay-emerald text-navy-950 hover:opacity-90 active:scale-98 transition-all cursor-pointer;
+  }
+
+  .clay-btn-cyan {
+    @apply rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 shadow-clay-cyan text-navy-950 hover:opacity-90 active:scale-98 transition-all cursor-pointer;
+  }
+
+  .clay-btn-red {
+    @apply rounded-xl bg-gradient-to-br from-red-400 to-red-600 shadow-clay-red text-white hover:opacity-90 active:scale-98 transition-all cursor-pointer;
+  }
+
+  .shimmer-card {
+    background: linear-gradient(90deg, #090e1b 25%, #15213b 50%, #090e1b 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  .text-gradient-cyan-emerald {
+    @apply bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent;
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 15px rgba(6, 182, 212, 0.45);
+  }
+
+  .clay-indicator-gold {
+    @apply rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 shadow-clay-gold text-navy-950;
+  }
+
+  .clay-btn-gold {
+    @apply rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 shadow-clay-gold text-navy-950 hover:opacity-90 active:scale-98 transition-all cursor-pointer;
+  }
+
+  .premium-glow-card {
+    @apply bg-navy-900/50 backdrop-blur-xl border border-white/5 shadow-glass-glow transition-all duration-300;
+  }
+  
+  .premium-glow-card:hover {
+    @apply border-gold-500/35 shadow-gold-glow bg-navy-900/75 scale-[1.02] -translate-y-1;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-400 via-amber-300 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 15px rgba(245, 158, 11, 0.45);
+  }
+}
